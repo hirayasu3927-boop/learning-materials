@@ -65,6 +65,9 @@ input.entry-active{outline:none!important;box-shadow:0 0 0 4px var(--entry-halo,
 @media(max-width:760px){.board.no-equation:not(.note-mode){grid-template-rows:64px 104px auto 0}.board.no-equation.no-split:not(.note-mode){grid-template-rows:64px 0 auto 0}}
 @media(max-width:620px){.board.no-equation:not(.note-mode){grid-template-rows:62px 101px auto 0}.board.no-equation.no-split:not(.note-mode){grid-template-rows:62px 0 auto 0}}
 .dot.removed{background:#fff;border:2px dashed #a51d3b;color:#a51d3b;box-shadow:none}.dot.removed:after{content:'×';display:grid;place-items:center;position:absolute;inset:0;font-size:24px;font-weight:750}
+/* Subtraction concrete stages use existing hint row. */
+.concrete-whole{grid-row:3;grid-column:1/4;width:min(100%,360px);text-align:center;align-self:start}.concrete-box{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;min-height:calc(var(--dot)*2 + var(--gap) + var(--pad)*2 + 4px);padding:var(--pad);border:2px solid #8ebac5;background:#eff8fb;border-radius:15px}.concrete-unit{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);max-width:calc(var(--dot)*5 + var(--gap)*4)}.concrete-box.initial .concrete-unit{max-width:100%;display:grid;grid-template-columns:repeat(5,auto);justify-content:center}.concrete-circle{display:block;flex:none;width:var(--dot);height:var(--dot);border:2px solid #23758d;background:#3389a4;border-radius:50%}.concrete-circle.orange{background:#ecaa53;border-color:#bb7926}.concrete-box.combined .concrete-unit{padding:4px;border-radius:10px}.concrete-box.combined .concrete-unit:first-child{border:2px solid #75a7bb;background:#edf7fa}.concrete-box.combined .concrete-unit:last-child{border:2px solid #e5a650;background:#fff6e9}.concrete-label{font-size:16px;font-weight:750;margin-top:5px}.concrete-group-label{font-weight:750;font-size:14px;margin-bottom:3px}.concrete-box.initial .concrete-circle{width:clamp(13px,var(--dot),27px);height:clamp(13px,var(--dot),27px)}.group.left .frame.split-ten{border-color:#a51d3b;background:#fff0f2}.group.left .frame.split-ten .dot:not(.selected){background:#a51d3b;border-color:#781229}.group.right .frame{border-color:#e5a650;background:#fff6e9}.group.left .frame .dot.selected{background:white;border:2px dashed #a51d3b;box-shadow:none}.group.left .frame .dot.selected:after{content:'×';color:#a51d3b}.board.no-dots .concrete-whole,.board.note-mode .concrete-whole{display:none!important}
+@media(max-width:620px){.concrete-group-label{font-size:11px}.concrete-label{font-size:12px}.concrete-box{padding:5px;gap:5px}.concrete-box.combined .concrete-unit{padding:2px}.dot.selected:after,.dot.removed:after{font-size:16px}}
 </style>
 </head>
 <body>
@@ -87,8 +90,8 @@ input.entry-active{outline:none!important;box-shadow:0 0 0 4px var(--entry-halo,
 <div class="board" id="board">
 <span class="number blue" id="operandLeft" style="grid-area:1/1">13</span><span class="sign" style="grid-area:1/2">−</span><span class="number orange" id="operandRight" style="grid-area:1/3">5</span><span class="sign" style="grid-area:1/4">＝</span><span class="answer" id="total" style="grid-area:1/5">□</span>
 <div class="split" id="split" aria-label="13の分解"><svg viewBox="0 0 238 45" preserveAspectRatio="none" aria-hidden="true"><path d="M119 0 L68 30 M119 0 L170 30" stroke="#b7c9ce" stroke-width="2.5" fill="none"/></svg><div class="leaves"><div class="leaf-wrap" id="takeWrap"><span class="leaf take" id="take">□</span><span class="leaf-label">10のまとまり</span></div><div class="leaf-wrap" id="restWrap"><span class="leaf rest" id="rest">□</span><span class="leaf-label">のこり</span></div></div></div>
-<div class="group left" id="leftGroup"><div class="frame" id="left"></div><div class="caption blue" id="leftCaption">10まで あと なんこ？</div><div class="down-arrow reserved" id="leftArrow" aria-hidden="true">↓</div></div>
-<div class="group right" id="rightGroup"><div class="frame" id="right"></div><div class="caption orange" id="rightCaption">まるを タップしてね</div><div class="down-arrow reserved" id="rightArrow" aria-hidden="true">↓</div></div>
+<div class="concrete-whole reserved" id="concreteWhole"><div class="concrete-box" id="concreteBox"></div><div class="concrete-label" id="concreteCaption"></div></div><div class="group left" id="leftGroup"><div class="concrete-group-label purple" id="leftLabel"></div><div class="frame" id="left"></div><div class="caption blue" id="leftCaption">10まで あと なんこ？</div><div class="down-arrow reserved" id="leftArrow" aria-hidden="true">↓</div></div>
+<div class="group right" id="rightGroup"><div class="concrete-group-label orange" id="rightLabel"></div><div class="frame" id="right"></div><div class="caption orange" id="rightCaption">まるを タップしてね</div><div class="down-arrow reserved" id="rightArrow" aria-hidden="true">↓</div></div>
 <div class="flow reserved" id="flow" aria-label="10からひく しきのながれ">
 <span class="bundle" id="bundle"><span id="bundleFirst" class="purple">10</span><span>−</span><span id="bundleLast" class="orange">5</span></span><span class="flow-plus-top" id="flowPlusTop">＋</span><span class="flow-rest-top orange" id="flowRestTop">3</span>
 <span class="bundle-mark" id="bundleMark" aria-hidden="true"></span><span class="flow-ten" id="flowTen">10</span><span class="flow-plus-bottom" id="flowPlusBottom">＋</span><span class="flow-rest-bottom orange" id="flowRestBottom">3</span><span class="flow-arrow future-part" id="flowArrow" aria-hidden="true">↓</span><span class="final-line future-part" id="finalLine"><span>＝</span><span id="flowResult">□</span></span>
@@ -246,7 +249,7 @@ function enterNotebookIfNeeded(){
   else {current.phase='answer';current.path='direct';event('sum_start');}
 }
 function makeCurrent(question){
-    return {id:uuid(),number:profile.records.length+1,a:question.a,b:question.b,target:'left',mixed:question.mixed,startedAt:now(),completedAt:null,status:'in_progress',phase:'select',startSupport:profile.level,maxSupport:profile.level,support:Learning.flags(profile.level),supportScheme:'four-v1',supportRequests:0,addedSupport:false,attempts:[],events:[],activeMs:0,selected:[],touched:false,typedTake:'',typedRest:'',answerDraft:'',path:null,restarts:0,highlight:false,feedback:'',adaptation:null,worksheetRun:question.worksheetRun||null,worksheetSet:question.worksheetSet||null,worksheetIndex:question.worksheetIndex??null,checkNumber:0,assessment:'web',notebookOrigin:false,notebookAnswerViews:0,practiceSetId:question.worksheetSet?null:ensurePracticeSet().id,expandTake:'',expandRest:'',regroupTen:''};
+    return {id:uuid(),number:profile.records.length+1,a:question.a,b:question.b,target:'left',mixed:question.mixed,startedAt:now(),completedAt:null,status:'in_progress',phase:'select',splitSeen:false,startSupport:profile.level,maxSupport:profile.level,support:Learning.flags(profile.level),supportScheme:'four-v1',supportRequests:0,addedSupport:false,attempts:[],events:[],activeMs:0,selected:[],touched:false,typedTake:'',typedRest:'',answerDraft:'',path:null,restarts:0,highlight:false,feedback:'',adaptation:null,worksheetRun:question.worksheetRun||null,worksheetSet:question.worksheetSet||null,worksheetIndex:question.worksheetIndex??null,checkNumber:0,assessment:'web',notebookOrigin:false,notebookAnswerViews:0,practiceSetId:question.worksheetSet?null:ensurePracticeSet().id,expandTake:'',expandRest:'',regroupTen:''};
 }
 const PRACTICE_SET_SIZE=10;
 function ensurePracticeSet(){
@@ -333,6 +336,14 @@ function makeDot(side,index,button){
   return el;
 }
 function position(el,index){el.style.setProperty('--x',index%5);el.style.setProperty('--y',Math.floor(index/5));}
+function isInitialConcrete(){return current.support.dots&&current.phase==='select'&&!current.splitSeen&&selected.size===0;}
+function isCombinedConcrete(){return current.support.dots&&['answer','done'].includes(current.phase)&&current.path!=='notebook';}
+function buildConcrete(){
+ const initial=isInitialConcrete(),combined=isCombinedConcrete(),box=$('concreteBox');box.replaceChildren();box.className='concrete-box '+(initial?'initial':'combined');
+ if(initial||combined){const groups=initial?[[current.a,'blue']]:[[difference(),'blue'],[remainder(),'orange']];for(const [count,color] of groups){const unit=document.createElement('div');unit.className='concrete-unit';for(let i=0;i<count;i++){const dot=document.createElement('span');dot.className='concrete-circle '+color;unit.append(dot);}box.append(unit);}box.setAttribute('aria-label',initial?`${current.a}このまる`:`${difference()}このまると${remainder()}このまる`);}
+ const label=$('concreteCaption');label.replaceChildren();if(initial)label.textContent=`${current.a}この まる`;if(combined){const left=document.createElement('span'),right=document.createElement('span');left.className='blue';right.className='orange';left.textContent=`${difference()}こ`;right.textContent=`${remainder()}こ`;label.append(left,' ＋ ',right);}
+ setVisible($('concreteWhole'),initial||combined);
+}
 function buildDots(){
  donorDots=[];allDots=[];
  for(const side of ['left','right']){
@@ -341,15 +352,17 @@ function buildDots(){
   const slots=document.createElement('div');slots.className='slots';for(let i=0;i<10;i++){const slot=document.createElement('span');slot.className='slot'+(i>=count?' empty':'');slots.append(slot);}frame.append(slots);
   for(let i=0;i<count;i++){const el=makeDot(side,i,side==='left');frame.append(el);allDots.push(el);if(side==='left')donorDots.push(el);}
  }
+ if(!isCommitted())$('left').classList.add('split-ten');
  if(isCommitted()){
   const indices=selected.size===current.b?[...selected]:Array.from({length:current.b},(_,i)=>i);
   indices.forEach(i=>donorDots[i]?.classList.add('removed'));
   $('left').classList.add('ten');
  }
  refreshDots();
+ buildConcrete();
 }
 function refreshDots(){
-  donorDots.forEach((d,i)=>{const selectable=current.phase==='select'&&current.support.dots;d.classList.toggle('selected',selectable&&selected.has(i));d.setAttribute('aria-pressed',String(selected.has(i)));d.setAttribute('aria-disabled',String(!selectable));d.tabIndex=selectable?0:-1;});
+  donorDots.forEach((d,i)=>{const selectable=current.phase==='select'&&current.support.dots&&!isInitialConcrete();d.classList.toggle('selected',selectable&&selected.has(i));d.setAttribute('aria-pressed',String(selected.has(i)));d.setAttribute('aria-disabled',String(!selectable));d.tabIndex=selectable?0:-1;});
   $(current.target).classList.toggle('hinted',current.highlight&&!isCommitted());
 }
 function buildSplit(){
@@ -376,7 +389,7 @@ function setActiveEntry(input){
   const kind=input.dataset.entryKind||'sum';
   if(kind==='sum'){
     clearMapping();const nodes=current.phase==='answer'&&current.support.equation?[$('flowTen'),$('flowRestBottom'),$('left'),$('right')]:[$('operandLeft'),$('operandRight')];
-    nodes.forEach(el=>{el.style.setProperty('--map-color','#8ebac5');el.classList.add('mapping-active');});
+    if(isCombinedConcrete())nodes.push($('concreteBox'));nodes.forEach(el=>{el.style.setProperty('--map-color','#8ebac5');el.classList.add('mapping-active');});
   }else highlightMapping(kind);
   input.style.setProperty('--entry-halo',kind==='take'?'#e6a0ae':kind==='rest'&&current.target==='left'?'#f2d1a5':'#b9d9e5');
   input.style.setProperty('--entry-glow',kind==='take'?'#eee2f7':kind==='rest'&&current.target==='left'?'#fff0d9':'#e1f0f5');
@@ -449,7 +462,7 @@ function renderVisibility(){
   $('board').classList.toggle('no-dots',!current.support.dots);
   $('board').classList.toggle('no-equation',!current.support.equation);
   $('board').classList.toggle('no-split',!current.support.split);
-  setVisible($('leftGroup'),current.support.dots);setVisible($('rightGroup'),current.support.dots);setVisible($('split'),current.support.split);
+  const showGroups=current.support.dots&&!isInitialConcrete()&&!isCombinedConcrete();setVisible($('leftGroup'),showGroups);setVisible($('rightGroup'),showGroups);setVisible($('split'),current.support.split&&!isInitialConcrete());
   setVisible($('leftArrow'),isCommitted()&&!['direct','notebook'].includes(current.path));setVisible($('rightArrow'),isCommitted()&&!['direct','notebook'].includes(current.path));
   $('board').classList.toggle('note-mode',['note','note_check'].includes(current.phase)||(current.phase==='done'&&current.path==='notebook'));
   $('notebookReturn').disabled=current.phase==='moving';
@@ -484,6 +497,10 @@ function renderCopy(){
  }else{
   $('prompt').textContent=`${current.a} − ${current.b} ＝ ${current.a-current.b}　できたね！`;$('leftCaption').textContent=`10からひいた ${difference()}こ`;$('rightCaption').textContent=`のこりの ${remainder()}こ`;$('confirm').textContent='つぎの もんだい';
  }
+ $('leftLabel').textContent=isCommitted()?`10 − ${current.b}`:'10のまとまり';$('rightLabel').textContent=`のこりの ${remainder()}`;
+ if(phase==='select'&&current.support.dots){if(isInitialConcrete()){$('prompt').textContent=`${current.a}この まるを 10と のこりに わけよう`;$('confirm').textContent='10と のこりに わける';}else if(selected.size===0){$('prompt').textContent=`${current.a}は 10と ${remainder()}。10から ${current.b}こ ひこう`;}}
+ if(phase==='expand'&&current.support.dots){$('leftCaption').textContent=`${current.b}こ ひいたよ`;$('rightCaption').textContent=`${remainder()}こは そのまま`;}
+ if(phase==='regroup'&&current.support.dots){$('leftCaption').textContent='のこった まるを かぞえよう';$('rightCaption').textContent=`${remainder()}こは そのまま`;}
  $('prompt').dataset.basePrompt=$('prompt').textContent;$('confirm').disabled=phase==='moving';renderFeedback();$('reset').textContent=phase==='done'?'みなおす':'やりなおす';
  if(current.phase==='done'&&current.worksheetSet&&Learning.worksheetDone(profile.records,profile.worksheetRun).size===Learning.WORKSHEET.length){$('confirm').textContent='6もん おわり';$('confirm').disabled=true;}
  prepareEntryCues();if(current.feedbackErrorPhase===current.phase&&current.attentionKind)guideAttention(current.attentionKind);
@@ -503,7 +520,7 @@ function guideAttention(kind){
   else highlightMapping(kind);
 }
 function toggleDot(index){
-  if(current.phase!=='select'||!current.support.dots)return;
+  if(current.phase!=='select'||!current.support.dots||isInitialConcrete())return;
   selected.has(index)?selected.delete(index):selected.add(index);current.touched=true;current.typedTake='10';current.typedRest=String(remainder());
   event('dot_toggle',{index,selected:[...selected]});clearFeedback();refreshDots();refreshSplit();save();
 }
@@ -535,7 +552,7 @@ function setSupport(kind){
   if(kind==='split'&&!show)current.support.dots=false;
   if(kind==='equation'&&!show){current.support.dots=false;if(['expand','regroup','ten'].includes(current.phase))current.phase='answer';}
   if(show&&!review){
-    if(['answer','expand','regroup'].includes(current.phase)&&['dots','split'].includes(kind)){current.phase='select';current.path=null;}
+    if(['answer','expand','regroup'].includes(current.phase)&&['dots','split'].includes(kind)){current.phase='select';current.path=null;selected.clear();current.splitSeen=false;}
     else if(kind==='equation'&&current.phase==='answer'){current.phase='expand';current.path='equation';}
     markSupport(kind);
   }else event(review?'review_support':'support_hide',{kind,visible:clone(current.support)});
@@ -551,7 +568,7 @@ function hint(){
   leaveNotebookForHelp();const review=current.phase==='done';
   current.support=Learning.flags(3);
   if(review){current.path='review';event('review_hint');}
-  else {if(current.phase==='answer'){current.phase='select';current.path=null;}markSupport('hint');}
+  else {if(current.phase==='answer'){current.phase='select';current.path=null;selected.clear();current.splitSeen=false;}markSupport('hint');}
   clearFeedback();renderProblem();updateClock();save();
 }
 function chooseTarget(side){
@@ -590,6 +607,7 @@ async function confirm(){
   event('regrouped_equation_completed');startSum();return;
  }
  if(current.phase==='ten'){startSum();return;}
+ if(isInitialConcrete()){current.splitSeen=true;current.touched=true;event('concrete_split',{whole:current.a,ten:10,rest:remainder()});clearFeedback();renderProblem();save();return;}
  const dotMode=current.support.dots;
  if(dotMode){
   const take=selected.size;current.checkNumber=(current.checkNumber||0)+1;const ok=take===current.b;attempt('need',take,ok,'dots');
@@ -619,7 +637,7 @@ function finish(){
 function restart(){
   epoch++;allDots.forEach(d=>d.getAnimations().forEach(a=>a.cancel()));
   if(current.phase==='done'){hint();return;}
-  syncClock();current.phase='select';current.path=null;current.restarts++;current.selected=[];selected.clear();current.touched=false;current.typedTake='';current.typedRest='';current.answerDraft='';current.expandTake='';current.expandRest='';current.regroupTen='';current.highlight=false;current.feedback='もういちど やってみよう。';
+  syncClock();current.phase='select';current.path=null;current.restarts++;current.splitSeen=false;current.selected=[];selected.clear();current.touched=false;current.typedTake='';current.typedRest='';current.answerDraft='';current.expandTake='';current.expandRest='';current.regroupTen='';current.highlight=false;current.feedback='もういちど やってみよう。';
   event('restart');renderProblem();updateClock();save();
 }
 function rate(n,d){return d?Math.round(n/d*100)+'%':'—';}
