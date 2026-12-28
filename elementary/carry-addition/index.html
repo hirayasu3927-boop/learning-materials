@@ -64,11 +64,14 @@ input.entry-active{outline:none!important;box-shadow:0 0 0 4px var(--entry-halo,
 .board.no-equation:not(.note-mode){grid-template-rows:66px 104px auto 0;min-height:180px}.board.no-equation.no-split:not(.note-mode){grid-template-rows:66px 0 auto 0;min-height:130px}.board.no-equation #flow{display:none!important}.board.no-equation #numberPad{grid-row:3;margin-top:14px}.board.no-split #split{display:none!important}
 @media(max-width:760px){.board.no-equation:not(.note-mode){grid-template-rows:64px 104px auto 0}.board.no-equation.no-split:not(.note-mode){grid-template-rows:64px 0 auto 0}}
 @media(max-width:620px){.board.no-equation:not(.note-mode){grid-template-rows:62px 101px auto 0}.board.no-equation.no-split:not(.note-mode){grid-template-rows:62px 0 auto 0}}
+
+/* Direct course navigation, using the existing header controls. */
+a.course-switch{display:inline-flex;align-items:center;justify-content:center;color:#246d75;background:#e9f4f5;border-color:#5b969d;text-decoration:none;white-space:nowrap}a.course-switch:hover{background:#d7ecee}a.course-switch:focus-visible{outline:2px solid #5b969d;outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-<header><h1>10をつくろう<span class="subtitle">くりあがりの たしざん</span></h1><div class="header-actions"><span class="badge" id="problemNumber">1もんめ</span><button class="small-button" id="webPracticeReturn" hidden>Web練習にもどる</button><button class="small-button" id="worksheetButton">プリント6もん</button><button class="small-button" id="recordsButton">学習きろく</button></div></header>
+<header><h1>10をつくろう<span class="subtitle">くりあがりの たしざん</span></h1><div class="header-actions"><a class="small-button course-switch" href="https://learning-materials-72z.pages.dev/elementary/borrow-subtraction/">くり下がりへ</a><span class="badge" id="problemNumber">1もんめ</span><button class="small-button" id="webPracticeReturn" hidden>Web練習にもどる</button><button class="small-button" id="worksheetButton">プリント6もん</button><button class="small-button" id="recordsButton">学習きろく</button></div></header>
 <section class="practice-progress" id="practiceProgress" aria-label="こんかいの10問の進み具合"><div class="progress-copy"><span>こんかいは 10もん</span><span id="progressCopy" aria-live="polite">0 / 10もん おわり</span></div><div class="progress-track" id="progressTrack" role="progressbar" aria-label="解き終わった問題数" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"></div></section>
 <section class="set-complete" id="setComplete" aria-labelledby="setCompleteTitle" hidden><h2 id="setCompleteTitle" tabindex="-1">10もん おわり！</h2><p>ここで ひとくぎり。おつかれさま！</p><button class="small-button" id="startNextSet">つぎの10もんを はじめる</button></section>
 <div class="support-bar" id="supportBar" role="group" aria-label="ヒントをじぶんでえらぶ">
