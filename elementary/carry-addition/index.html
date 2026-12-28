@@ -67,12 +67,14 @@ input.entry-active{outline:none!important;box-shadow:0 0 0 4px var(--entry-halo,
 
 /* Direct course navigation, using the existing header controls. */
 a.course-switch{display:inline-flex;align-items:center;justify-content:center;color:#246d75;background:#e9f4f5;border-color:#5b969d;text-decoration:none;white-space:nowrap}a.course-switch:hover{background:#d7ecee}a.course-switch:focus-visible{outline:2px solid #5b969d;outline-offset:2px}
+/* Reset only the current ten-question practice counter, not saved records. */
+.progress-copy{align-items:center;flex-wrap:wrap;gap:6px 12px}.progress-reset{margin-left:auto;padding:5px 10px;min-height:32px;font-size:12px;white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
 <header><h1>10をつくろう<span class="subtitle">くりあがりの たしざん</span></h1><div class="header-actions"><a class="small-button course-switch" href="https://learning-materials-72z.pages.dev/elementary/borrow-subtraction/">くり下がりへ</a><span class="badge" id="problemNumber">1もんめ</span><button class="small-button" id="webPracticeReturn" hidden>Web練習にもどる</button><button class="small-button" id="worksheetButton">プリント6もん</button><button class="small-button" id="recordsButton">学習きろく</button></div></header>
-<section class="practice-progress" id="practiceProgress" aria-label="こんかいの10問の進み具合"><div class="progress-copy"><span>こんかいは 10もん</span><span id="progressCopy" aria-live="polite">0 / 10もん おわり</span></div><div class="progress-track" id="progressTrack" role="progressbar" aria-label="解き終わった問題数" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"></div></section>
+<section class="practice-progress" id="practiceProgress" aria-label="こんかいの10問の進み具合"><div class="progress-copy"><span>こんかいは 10もん</span><span id="progressCopy" aria-live="polite">0 / 10もん おわり</span><button type="button" class="small-button progress-reset" id="practiceCountReset" title="学習きろくは残して、今回の10問を最初から始めます">問題数リセット</button></div><div class="progress-track" id="progressTrack" role="progressbar" aria-label="解き終わった問題数" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"></div></section>
 <section class="set-complete" id="setComplete" aria-labelledby="setCompleteTitle" hidden><h2 id="setCompleteTitle" tabindex="-1">10もん おわり！</h2><p>ここで ひとくぎり。おつかれさま！</p><button class="small-button" id="startNextSet">つぎの10もんを はじめる</button></section>
 <div class="support-bar" id="supportBar" role="group" aria-label="ヒントをじぶんでえらぶ">
 <span class="support-title">たすけを えらぶ</span>
@@ -265,7 +267,7 @@ function countPracticeCompletion(){
 function renderPracticeProgress(){
   const set=ensurePracticeSet(),count=Math.min(PRACTICE_SET_SIZE,set.completedIds.length),worksheet=!!profile.worksheetActive;
   const complete=!worksheet&&practiceSetDone();
-  $('practiceProgress').hidden=worksheet;
+  $('practiceProgress').hidden=worksheet;$('practiceCountReset').hidden=worksheet;$('practiceCountReset').disabled=worksheet||current.phase==='moving';
   $('progressCopy').textContent=`${count} / 10もん おわり`;
   $('progressTrack').setAttribute('aria-valuenow',String(count));
   $('progressTrack').setAttribute('aria-valuetext',`${count}問おわり、あと${10-count}問`);
@@ -273,6 +275,12 @@ function renderPracticeProgress(){
   $('setComplete').hidden=!complete;
   for(const id of ['supportBar','practiceArticle','practiceFooter','sessionNote'])$(id).hidden=complete;
   if(!worksheet)$('problemNumber').textContent=complete?'10もん おわり':`${Math.max(1,Math.min(10,count+(current.status==='completed'?0:1)))} / 10もんめ`;
+}
+function resetPracticeCount(){
+  if(profile.worksheetActive||current.phase==='moving')return;
+  syncClock();activeSince=null;closeKeypad();
+  profile.practiceSet={id:uuid(),completedIds:[],startedAt:now()};
+  startNext();
 }
 function startNextSet(){
   if(profile.worksheetActive||!practiceSetDone())return;
@@ -685,6 +693,7 @@ $('padErase').onclick=()=>keypadInput(null);$('padClose').onclick=closeKeypad;
 $('webPracticeReturn').onclick=returnToPractice;$('worksheetButton').onclick=openWorksheet;$('closeWorksheet').onclick=()=>{$('worksheetDialog').close();updateClock();save();};$('worksheetDialog').addEventListener('close',()=>{updateClock();save();});$('startWorksheet').onclick=()=>startFixedWorksheet();$('practiceReturn').onclick=returnToPractice;$('printWorksheet').onclick=()=>{buildWorksheet();$('worksheetDialog').close();window.print();};
 $('noteCorrect').onclick=()=>notebookReport(true);$('noteIncorrect').onclick=()=>notebookReport(false);$('notebookReturn').onclick=returnToNotebook;
 $('startNextSet').onclick=startNextSet;
+$('practiceCountReset').onclick=resetPracticeCount;
 $('confirm').onclick=()=>void confirm();$('reset').onclick=restart;$('dotsToggle').onclick=()=>setSupport('dots');$('splitToggle').onclick=()=>setSupport('split');$('hint').onclick=hint;$('numbersToggle').onclick=toggleNumbers;$('targetLeft').onclick=()=>chooseTarget('left');$('targetRight').onclick=()=>chooseTarget('right');
 $('recordsButton').onclick=openRecords;$('closeRecords').onclick=closeRecords;$('records').addEventListener('close',()=>{updateClock();save();});
 $('learnerSelect').onchange=()=>{save();const p=db.profiles.find(p=>p.id===$('learnerSelect').value);if(p){resumeProfile(p);renderRecords();$('profileMessage').textContent=`${p.label}の記録に切り替えました。`;}};
