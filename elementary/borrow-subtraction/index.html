@@ -73,6 +73,36 @@ input.entry-active{outline:none!important;box-shadow:0 0 0 4px var(--entry-halo,
 a.course-switch{display:inline-flex;align-items:center;justify-content:center;color:#246d75;background:#e9f4f5;border-color:#5b969d;text-decoration:none;white-space:nowrap}a.course-switch:hover{background:#d7ecee}a.course-switch:focus-visible{outline:2px solid #5b969d;outline-offset:2px}
 /* Reset only the current ten-question practice counter, not saved records. */
 .progress-copy{align-items:center;flex-wrap:wrap;gap:6px 12px}.progress-reset{margin-left:auto;padding:5px 10px;min-height:32px;font-size:12px;white-space:nowrap}
+/* Keep each split number, concrete group and intermediate operand on one vertical axis.
+   Only the concrete-support level changes layout; the faded numerical format is unchanged. */
+.board{--split-middle:52px}
+@media(max-width:850px){.board{--split-middle:42px}}
+@media(max-width:620px){.board{--split-middle:30px}}
+@media(max-width:410px){.board{--split-middle:26px}}
+.board.concrete-aligned #split{grid-column:1/4;width:100%;max-width:none}
+.board.concrete-aligned #split svg{left:calc((100% - var(--split-middle))/4);width:calc((100% + var(--split-middle))/2);overflow:visible}
+.board.concrete-aligned #split .leaves{display:grid;grid-template-columns:minmax(0,1fr) var(--split-middle) minmax(0,1fr);gap:0;align-items:start}
+.board.concrete-aligned #takeWrap{grid-column:1}.board.concrete-aligned #restWrap{grid-column:3}
+.board.concrete-aligned #take{color:var(--blue);background:#edf7fa;border-color:#75a7bb}
+.board.concrete-aligned .group.left .frame.split-ten{border-color:#75a7bb;background:#edf7fa}
+.board.concrete-aligned .group.left .frame.split-ten .dot:not(.selected){background:#3389a4;border-color:#23758d}
+.board.concrete-aligned #operandRight,.board.concrete-aligned #bundleLast,.board.concrete-aligned #leftLabel{color:#a51d3b}
+.board.concrete-aligned #leftLabel{font-size:15px;line-height:1.25;white-space:nowrap}
+.board.concrete-aligned #rightLabel{font-size:13px;line-height:1.45}
+.board.concrete-aligned #flow{width:100%;grid-template-columns:minmax(0,1fr) var(--split-middle) minmax(0,1fr)}
+.board.concrete-aligned #bundle{grid-template-columns:minmax(0,1.15fr) auto minmax(0,.85fr);gap:3px;max-width:188px}
+.board.concrete-aligned #bundleFirst,.board.concrete-aligned #bundleFirst .flow-input{color:var(--blue)}
+.board.concrete-aligned #bundleFirst .flow-input{background:#edf7fa;border-color:var(--blue);max-width:100%}
+.board.concrete-aligned #bundleMark{max-width:188px}.board.concrete-aligned #flowTen{min-width:0}
+.board.concrete-aligned #concreteWhole.combined-stage{width:100%;max-width:none}
+.board.concrete-aligned .concrete-box.combined{display:grid;grid-template-columns:minmax(0,1fr) var(--split-middle) minmax(0,1fr);gap:0;padding:0;border:0;background:none}
+.board.concrete-aligned .concrete-box.combined .concrete-unit{align-self:center;justify-self:center;width:max-content;max-width:100%;display:grid;grid-template-columns:repeat(var(--columns),var(--dot));justify-content:center;padding:var(--pad);box-sizing:border-box}
+.board.concrete-aligned .concrete-box.combined .concrete-unit:first-child{grid-column:1}
+.board.concrete-aligned .concrete-box.combined .concrete-unit:last-child{grid-column:3}
+.board.concrete-aligned .concrete-box.combined .concrete-unit .concrete-circle{width:var(--dot);height:var(--dot)}
+.board.concrete-aligned .concrete-label.combined-label{display:grid;grid-template-columns:minmax(0,1fr) var(--split-middle) minmax(0,1fr);margin-top:5px;font-size:20px}
+.board.concrete-aligned .combined-label span:first-child{grid-column:1}.board.concrete-aligned .combined-label span:last-child{grid-column:3}
+@media(max-width:620px){.board.concrete-aligned #leftLabel{font-size:11px}.board.concrete-aligned #rightLabel{font-size:11px}.board.concrete-aligned #bundle{gap:1px}.board.concrete-aligned #bundleFirst .flow-input{width:39px}.board.concrete-aligned .concrete-box.combined .concrete-unit{padding:4px}}
 </style>
 </head>
 <body>
@@ -94,7 +124,7 @@ a.course-switch{display:inline-flex;align-items:center;justify-content:center;co
 <div class="choice-line choice-space" id="targetChoice" role="group" aria-label="分ける数"><label>10と のこりに わける</label><button class="target-button" id="targetLeft" aria-pressed="true">ひだりの8</button><button class="target-button" id="targetRight" aria-pressed="false">みぎの5</button></div>
 <div class="board" id="board">
 <span class="number blue" id="operandLeft" style="grid-area:1/1">13</span><span class="sign" style="grid-area:1/2">−</span><span class="number orange" id="operandRight" style="grid-area:1/3">5</span><span class="sign" style="grid-area:1/4">＝</span><span class="answer" id="total" style="grid-area:1/5">□</span>
-<div class="split" id="split" aria-label="13の分解"><svg viewBox="0 0 238 45" preserveAspectRatio="none" aria-hidden="true"><path d="M119 0 L68 30 M119 0 L170 30" stroke="#b7c9ce" stroke-width="2.5" fill="none"/></svg><div class="leaves"><div class="leaf-wrap" id="takeWrap"><span class="leaf take" id="take">□</span><span class="leaf-label">10のまとまり</span></div><div class="leaf-wrap" id="restWrap"><span class="leaf rest" id="rest">□</span><span class="leaf-label">のこり</span></div></div></div>
+<div class="split" id="split" aria-label="13の分解"><svg viewBox="0 0 238 45" preserveAspectRatio="none" aria-hidden="true"><path id="splitBranches" d="M119 0 L68 30 M119 0 L170 30" stroke="#b7c9ce" stroke-width="2.5" fill="none"/></svg><div class="leaves"><div class="leaf-wrap" id="takeWrap"><span class="leaf take" id="take">□</span><span class="leaf-label">10のまとまり</span></div><div class="leaf-wrap" id="restWrap"><span class="leaf rest" id="rest">□</span><span class="leaf-label">のこり</span></div></div></div>
 <div class="concrete-whole reserved" id="concreteWhole"><div class="concrete-box" id="concreteBox"></div><div class="concrete-label" id="concreteCaption"></div></div><div class="group left" id="leftGroup"><div class="concrete-group-label purple" id="leftLabel"></div><div class="frame" id="left"></div><div class="caption blue" id="leftCaption">10まで あと なんこ？</div><div class="down-arrow reserved" id="leftArrow" aria-hidden="true">↓</div></div>
 <div class="group right" id="rightGroup"><div class="concrete-group-label orange" id="rightLabel"></div><div class="frame" id="right"></div><div class="caption orange" id="rightCaption">まるを タップしてね</div><div class="down-arrow reserved" id="rightArrow" aria-hidden="true">↓</div></div>
 <div class="flow reserved" id="flow" aria-label="10からひく しきのながれ">
@@ -351,8 +381,9 @@ function isInitialConcrete(){return current.support.dots&&current.phase==='selec
 function isCombinedConcrete(){return current.support.dots&&['answer','done'].includes(current.phase)&&current.path!=='notebook';}
 function buildConcrete(){
  const initial=isInitialConcrete(),combined=isCombinedConcrete(),box=$('concreteBox');box.replaceChildren();box.className='concrete-box '+(initial?'initial':'combined');
- if(initial||combined){const groups=initial?[[current.a,'blue']]:[[difference(),'blue'],[remainder(),'orange']];for(const [count,color] of groups){const unit=document.createElement('div');unit.className='concrete-unit';for(let i=0;i<count;i++){const dot=document.createElement('span');dot.className='concrete-circle '+color;unit.append(dot);}box.append(unit);}box.setAttribute('aria-label',initial?`${current.a}このまる`:`${difference()}このまると${remainder()}このまる`);}
- const label=$('concreteCaption');label.replaceChildren();if(initial)label.textContent=`${current.a}この まる`;if(combined){const left=document.createElement('span'),right=document.createElement('span');left.className='blue';right.className='orange';left.textContent=`${difference()}こ`;right.textContent=`${remainder()}こ`;label.append(left,' ＋ ',right);}
+ if(initial||combined){const groups=initial?[[current.a,'blue']]:[[difference(),'blue'],[remainder(),'orange']];for(const [count,color] of groups){const unit=document.createElement('div');unit.className='concrete-unit';unit.style.setProperty('--columns',String(Math.min(5,count)));for(let i=0;i<count;i++){const dot=document.createElement('span');dot.className='concrete-circle '+color;unit.append(dot);}box.append(unit);}box.setAttribute('aria-label',initial?`${current.a}このまる`:`${difference()}このまると${remainder()}このまる`);}
+ $('concreteWhole').classList.toggle('combined-stage',combined);
+ const label=$('concreteCaption');label.classList.toggle('combined-label',combined);label.replaceChildren();if(initial)label.textContent=`${current.a}この まる`;if(combined){const left=document.createElement('span'),right=document.createElement('span');left.className='blue';right.className='orange';left.textContent='↓';right.textContent='↓';left.setAttribute('aria-label',`${difference()}こ`);right.setAttribute('aria-label',`${remainder()}こ`);label.append(left,right);}
  setVisible($('concreteWhole'),initial||combined);
 }
 function buildDots(){
@@ -377,7 +408,7 @@ function refreshDots(){
   $(current.target).classList.toggle('hinted',current.highlight&&!isCommitted());
 }
 function buildSplit(){
- $('split').style.gridColumn='1';$('split').setAttribute('aria-label',`${current.a}の分解`);$('split').classList.remove('rest-blue');$('takeWrap').style.order='0';$('restWrap').style.order='1';
+ const concrete=current.support.dots&&!isInitialConcrete();$('split').style.gridColumn=concrete?'1/4':'1';$('splitBranches').setAttribute('d',concrete?'M0 0 L0 30 M0 0 L238 30':'M119 0 L68 30 M119 0 L170 30');$('split').setAttribute('aria-label',`${current.a}の分解`);$('split').classList.remove('rest-blue');$('takeWrap').style.order='0';$('restWrap').style.order='1';
  const numerical=current.phase==='select'&&!current.support.dots;
  for(const kind of ['take','rest']){
   const span=$(kind);span.replaceChildren();
@@ -389,7 +420,7 @@ function buildSplit(){
 function refreshSplit(){ $('split').classList.toggle('touched',current.touched||isCommitted());$('rest').style.color='var(--orange)';}
 function clearMapping(){document.querySelectorAll('.mapping-active').forEach(el=>el.classList.remove('mapping-active'));}
 function highlightMapping(kind){
- clearMapping();const color=kind==='take'?'#a51d3b':kind==='rest'?'#d39239':'#3389a4';
+ clearMapping();const color=kind==='take'?(current.support.dots?'#3389a4':'#a51d3b'):kind==='rest'?'#d39239':'#3389a4';
  let nodes=kind==='take'?[$('take'),$('operandLeft'),$('bundleFirst'),$('left'),$('operandRight')]:kind==='rest'?[$('rest'),$('flowRestTop'),$('flowRestBottom'),$('right')]:[$('bundle'),$('bundleMark'),$('flowTen'),$('left')];
  nodes.filter(Boolean).forEach(el=>{el.style.setProperty('--map-color',color);el.classList.add('mapping-active');});
 }
@@ -445,7 +476,7 @@ function flowInput(id,label,field,kind,maxLength=1){
   input.oninput=()=>{current[field]=input.value;clearFeedback();save();};input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();confirm();}};return wireEntry(input,kind);
 }
 function buildFlow(){
- clearMapping();for(const id of ['bundle','bundleMark','flowTen'])$(id).style.gridColumn='1/4';for(const id of ['flowPlusTop','flowPlusBottom'])$(id).style.gridColumn='4';for(const id of ['flowRestTop','flowRestBottom'])$(id).style.gridColumn='5';
+ clearMapping();const concrete=current.support.dots&&!isInitialConcrete();for(const id of ['bundle','bundleMark','flowTen'])$(id).style.gridColumn=concrete?'1':'1/4';for(const id of ['flowPlusTop','flowPlusBottom'])$(id).style.gridColumn=concrete?'2':'4';for(const id of ['flowRestTop','flowRestBottom'])$(id).style.gridColumn=concrete?'3':'5';
  const ten=$('bundleFirst');ten.className='purple';ten.replaceChildren();
  if(current.phase==='expand'&&!current.support.showExpand)ten.append(flowInput('expandTake','式の10のまとまり','expandTake','take',2));else ten.textContent='10';
  $('bundleLast').className='orange';$('bundleLast').textContent=current.b;
@@ -470,6 +501,7 @@ function renderProblem(){
   enterNotebookIfNeeded();renderTop();buildDots();buildSplit();buildFlow();renderVisibility();renderCopy();renderPracticeProgress();
 }
 function renderVisibility(){
+  $('board').classList.toggle('concrete-aligned',current.support.dots&&!isInitialConcrete());
   $('board').classList.toggle('no-dots',!current.support.dots);
   $('board').classList.toggle('no-equation',!current.support.equation);
   $('board').classList.toggle('no-split',!current.support.split);
@@ -508,7 +540,7 @@ function renderCopy(){
  }else{
   $('prompt').textContent=`${current.a} − ${current.b} ＝ ${current.a-current.b}　できたね！`;$('leftCaption').textContent=`10からひいた ${difference()}こ`;$('rightCaption').textContent=`のこりの ${remainder()}こ`;$('confirm').textContent='つぎの もんだい';
  }
- $('leftLabel').textContent=isCommitted()?`10 − ${current.b}`:'10のまとまり';$('rightLabel').textContent=`のこりの ${remainder()}`;
+ $('leftLabel').textContent=`ここから −${current.b} ↓`;$('rightLabel').textContent='そのまま';
  if(phase==='select'&&current.support.dots){if(isInitialConcrete()){$('prompt').textContent=`${current.a}この まるを 10と のこりに わけよう`;$('confirm').textContent='10と のこりに わける';}else if(selected.size===0){$('prompt').textContent=`${current.a}は 10と ${remainder()}。10から ${current.b}こ ひこう`;}}
  if(phase==='expand'&&current.support.dots){$('leftCaption').textContent=`${current.b}こ ひいたよ`;$('rightCaption').textContent=`${remainder()}こは そのまま`;}
  if(phase==='regroup'&&current.support.dots){$('leftCaption').textContent='のこった まるを かぞえよう';$('rightCaption').textContent=`${remainder()}こは そのまま`;}
