@@ -40,13 +40,13 @@ input.entry-active{outline:none!important;box-shadow:0 0 0 4px var(--entry-halo,
 .leaf:has(input.entry-active){box-shadow:none!important}
 @media(max-width:620px){.flow-input{width:52px;height:46px;border-radius:10px}input.entry-active{box-shadow:0 0 0 3px var(--entry-halo,#b9d7de),0 0 10px 5px var(--entry-glow,#dfeef2)!important}}
 
-/* Inline keypad sits beside the existing flow, never over the dots or fields. */
-.number-pad{grid-column:1/-1;grid-row:4;justify-self:end;align-self:start;width:190px;padding:10px;border:1px solid #b8cdd3;border-radius:16px;background:#f2f8fa;box-shadow:0 4px 15px #2449560b}
+/* Reserve the right-hand equation columns for the keypad on wide mouse screens. On touch/narrow screens it has its own row, so no equation layer can cover digit 1. */
+.number-pad{grid-column:4/6;grid-row:4;justify-self:end;align-self:start;position:relative;z-index:2;width:100%;max-width:190px;min-width:0;padding:6px;border:1px solid #b8cdd3;border-radius:16px;background:#f2f8fa;box-shadow:0 4px 15px #2449560b}
 .pad-heading{min-height:30px;margin:0 0 8px;text-align:center;font-size:14px;font-weight:700;color:#526d79;line-height:1.6}
 .pad-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .pad-key{min-width:0;min-height:44px;border:1px solid #acc4cc;border-radius:10px;background:white;font-size:26px;font-weight:750;line-height:1;padding:6px 0;color:#274854}
 .pad-key:active{background:#deedf2}.pad-key.utility{font-size:13px;font-weight:650;background:#e7f0f3}.pad-key:focus-visible{outline-offset:1px}
-@media(max-width:700px){.number-pad{grid-row:5;justify-self:center;width:min(260px,100%);margin:12px 0 8px}.pad-key{min-height:48px}.pad-heading{margin-bottom:8px}}
+@media(max-width:850px),(pointer:coarse){.number-pad{grid-column:1/-1;grid-row:5;justify-self:center;width:min(260px,100%);max-width:260px;padding:10px;margin:12px 0 8px}.pad-key{min-height:48px}.pad-heading{margin-bottom:8px}}
 
 .note-check{grid-column:1/-1;grid-row:2;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px}.note-check .control{min-width:150px}.note-check #noteCorrect{background:#e6f4ef;border-color:#6caa94}
 
